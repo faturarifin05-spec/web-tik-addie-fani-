@@ -1,0 +1,689 @@
+﻿<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Implementasi ADDIE — Sumber-Sumber Hukum Islam | SMAN 2 Bandung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .section-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+    }
+    .addie-badge {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#dashboard" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-xl addie-badge text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
+          PAI
+        </span>
+        <div class="leading-tight">
+          <p class="text-sm font-bold text-slate-900">Laporan ADDIE</p>
+          <p class="text-[11px] text-slate-500 font-medium">SMAN 2 Bandung</p>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <a href="#dashboard" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition">Dashboard</a>
+        <a href="#profil" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition">Profil Pembuat</a>
+        <a href="#lokasi" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition">Lokasi</a>
+        <div class="relative group">
+          <button class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition flex items-center gap-1">
+            Implementasi ADDIE
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute left-0 mt-1 w-60 bg-white border border-slate-200 rounded-xl shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
+            <a href="#analyze" class="block px-4 py-2 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">1. Analysis (Analisis)</a>
+            <a href="#design" class="block px-4 py-2 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">2. Design (Perancangan)</a>
+            <a href="#development" class="block px-4 py-2 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">3. Development (Pengembangan)</a>
+            <a href="#implementation" class="block px-4 py-2 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">4. Implementation (Implementasi)</a>
+            <a href="#evaluation" class="block px-4 py-2 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">5. Evaluation (Evaluasi)</a>
+          </div>
+        </div>
+        <a href="#video" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition">Video</a>
+        <a href="#dokumentasi" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition">Dokumentasi</a>
+        <a href="#lampiran" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition">Lampiran</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Buka Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="#dashboard" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Dashboard</a>
+      <a href="#profil" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Profil Pembuat</a>
+      <a href="#lokasi" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Lokasi Implementasi</a>
+      <div class="pt-1 pb-1 pl-3 text-xs font-bold uppercase tracking-wider text-slate-400">Tahapan ADDIE</div>
+      <a href="#analyze" class="block px-5 py-1.5 rounded-lg hover:bg-emerald-50 text-slate-700">1. Analysis</a>
+      <a href="#design" class="block px-5 py-1.5 rounded-lg hover:bg-emerald-50 text-slate-700">2. Design</a>
+      <a href="#development" class="block px-5 py-1.5 rounded-lg hover:bg-emerald-50 text-slate-700">3. Development</a>
+      <a href="#implementation" class="block px-5 py-1.5 rounded-lg hover:bg-emerald-50 text-slate-700">4. Implementation</a>
+      <a href="#evaluation" class="block px-5 py-1.5 rounded-lg hover:bg-emerald-50 text-slate-700">5. Evaluation</a>
+      <a href="#video" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Video Implementasi</a>
+      <a href="#dokumentasi" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Dokumentasi</a>
+      <a href="#lampiran" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Lampiran</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <!-- HERO / DASHBOARD -->
+    <section id="dashboard" class="space-y-8 pt-2">
+      <div class="section-card p-6 sm:p-10 bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/50 relative overflow-hidden">
+        <div class="max-w-3xl space-y-4">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            Laporan Pengembangan &amp; Implementasi Media Pembelajaran • Sumber-Sumber Hukum Islam
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-snug">
+            Implementasi Model ADDIE pada Media Pembelajaran Digital &ldquo;Sumber-Sumber Hukum Islam&rdquo; di SMAN 2 Bandung
+          </h1>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Dokumentasi sistematis tahapan <strong>Analysis, Design, Development, Implementation,</strong> dan <strong>Evaluation</strong> dalam merancang serta mengujicobakan media pembelajaran digital interaktif berbasis Wayground (serta media pendukung Wordwall) pada materi <strong>Sumber-Sumber Hukum Islam</strong> untuk <strong>Kelas X (Kelas X-C)</strong> di SMAN 2 Bandung.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="#analyze" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl addie-badge text-white text-sm font-semibold shadow-sm hover:opacity-95 transition">
+              Mulai Telusuri Tahap ADDIE
+              <span>→</span>
+            </a>
+            <a href="#video" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+              Tonton Video Implementasi
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Highlight Metrics -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 pt-8 border-t border-slate-200/80">
+          <div class="bg-white/90 p-4 rounded-xl border border-slate-200/80">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Lokasi Mitra</p>
+            <p class="text-base font-extrabold text-slate-900 mt-1">SMAN 2 Bandung</p>
+            <p class="text-xs text-slate-500 mt-0.5">Coblong, Kota Bandung</p>
+          </div>
+          <div class="bg-white/90 p-4 rounded-xl border border-slate-200/80">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Narasumber Guru PAI</p>
+            <p class="text-base font-extrabold text-slate-900 mt-1">Yulia Ulfah, S.Ag</p>
+            <p class="text-xs text-slate-500 mt-0.5">Alokasi 2 JP / Pertemuan</p>
+          </div>
+          <div class="bg-white/90 p-4 rounded-xl border border-slate-200/80">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Kelas &amp; Materi Uji Coba</p>
+            <p class="text-base font-extrabold text-slate-900 mt-1">Kelas X (Kelas X-C)</p>
+            <p class="text-xs text-slate-500 mt-0.5">Sumber-Sumber Hukum Islam</p>
+          </div>
+          <div class="bg-white/90 p-4 rounded-xl border border-slate-200/80">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Luaran Media Ajar</p>
+            <p class="text-base font-extrabold text-slate-900 mt-1">Wayground &amp; Wordwall</p>
+            <p class="text-xs text-slate-500 mt-0.5">6 Modul &amp; 20 Soal HOTS</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi Cepat Tahapan ADDIE -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Navigasi Cepat Tahapan ADDIE</h2>
+          <p class="text-sm text-slate-500">Pilih salah satu tahapan di bawah ini untuk melihat rincian proses dan temuan lapangan.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <a href="#analyze" class="section-card p-5 hover:border-emerald-400 hover:-translate-y-0.5 transition group">
+            <span class="text-xs font-extrabold text-emerald-600">01</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1 group-hover:text-emerald-700">Analysis</h3>
+            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Profil SMAN 2 Bandung, kebutuhan visual Gen Z, dan kondisi kelas bersama Ibu Yulia Ulfah.</p>
+          </a>
+          <a href="#design" class="section-card p-5 hover:border-emerald-400 hover:-translate-y-0.5 transition group">
+            <span class="text-xs font-extrabold text-emerald-600">02</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1 group-hover:text-emerald-700">Design</h3>
+            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Struktur navigasi Wayground, 6 modul materi hukum Islam, dan 20 soal HOTS (KKM 75).</p>
+          </a>
+          <a href="#development" class="section-card p-5 hover:border-emerald-400 hover:-translate-y-0.5 transition group">
+            <span class="text-xs font-extrabold text-emerald-600">03</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1 group-hover:text-emerald-700">Development</h3>
+            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Produksi slide interaktif, rekap nilai otomatis, serta hasil validasi guru PAI dan siswa kelas X.</p>
+          </a>
+          <a href="#implementation" class="section-card p-5 hover:border-emerald-400 hover:-translate-y-0.5 transition group">
+            <span class="text-xs font-extrabold text-emerald-600">04</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1 group-hover:text-emerald-700">Implementation</h3>
+            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Pelaksanaan di Kelas X-C serta solusi kendala redirect login Gmail dan kestabilan jaringan.</p>
+          </a>
+          <a href="#evaluation" class="section-card p-5 hover:border-emerald-400 hover:-translate-y-0.5 transition group">
+            <span class="text-xs font-extrabold text-emerald-600">05</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1 group-hover:text-emerald-700">Evaluation</h3>
+            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Capaian nilai rata-rata 69,14, analisis butir soal (tertinggi 84%, terendah 49%), dan tindak lanjut.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFIL PEMBUAT -->
+    <section id="profil" class="section-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-600">Identitas Penyusun Laporan</p>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Profil Pembuat</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+        <div class="flex flex-col items-center text-center bg-slate-50 p-6 rounded-2xl border border-slate-200/70">
+          <!-- Sesuaikan ekstensi di bawah jika di GitHub bernama FotoProfil.jpeg -->
+          <img src="FotoProfil.jpg.jpeg" alt="Foto Profil Fani Siti Nuraisi Jamil" class="w-32 h-32 rounded-2xl object-cover shadow-md border-2 border-white" />
+          <h3 class="text-lg font-bold text-slate-900 mt-4">Fani Siti Nuraisi Jamil</h3>
+          <p class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mt-1">NIM 2408690 • Kelas 5A</p>
+          <p class="text-xs text-slate-500 mt-2">Mahasiswa Program Studi Ilmu Pendidikan Agama Islam</p>
+        </div>
+
+        <div class="md:col-span-2 overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <th class="py-3 pr-4 font-semibold text-slate-600 w-1/3">Nama Lengkap</th>
+                <td class="py-3 font-bold text-slate-900">Fani Siti Nuraisi Jamil</td>
+              </tr>
+              <tr>
+                <th class="py-3 pr-4 font-semibold text-slate-600">Nomor Induk Mahasiswa (NIM)</th>
+                <td class="py-3 font-medium text-slate-800">2408690</td>
+              </tr>
+              <tr>
+                <th class="py-3 pr-4 font-semibold text-slate-600">Kelas</th>
+                <td class="py-3 font-medium text-slate-800">5A</td>
+              </tr>
+              <tr>
+                <th class="py-3 pr-4 font-semibold text-slate-600">Program Studi</th>
+                <td class="py-3 font-medium text-slate-800">Ilmu Pendidikan Agama Islam</td>
+              </tr>
+              <tr>
+                <th class="py-3 pr-4 font-semibold text-slate-600">Universitas</th>
+                <td class="py-3 font-medium text-slate-800">Universitas Pendidikan Indonesia (UPI)</td>
+              </tr>
+              <tr>
+                <th class="py-3 pr-4 font-semibold text-slate-600">Mata Kuliah</th>
+                <td class="py-3 font-medium text-slate-800">TIK dan Media Ajar</td>
+              </tr>
+              <tr>
+                <th class="py-3 pr-4 font-semibold text-slate-600">Fokus Pengembangan</th>
+                <td class="py-3 font-medium text-slate-800">Media Pembelajaran Digital &ldquo;Sumber-Sumber Hukum Islam&rdquo; (Wayground &amp; Wordwall)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-sm font-semibold">
+        <a href="#dashboard" class="text-slate-500 hover:text-slate-800">← Kembali ke Dashboard</a>
+        <a href="#lokasi" class="text-emerald-700 hover:text-emerald-800">Lanjut ke Lokasi Implementasi →</a>
+      </div>
+    </section>
+
+    <!-- LOKASI IMPLEMENTASI -->
+    <section id="lokasi" class="section-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-600">Profil Satuan Pendidikan Mitra</p>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Lokasi Implementasi — SMAN 2 Bandung</h2>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          Kegiatan analisis kebutuhan, wawancara bersama guru mata pelajaran PAI, serta uji coba implementasi media pembelajaran dilaksanakan di <strong>SMAN 2 Bandung</strong> (terakreditasi A, Jl. Cihampelas No. 173, Coblong, Kota Bandung).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200/70 space-y-3">
+          <h3 class="text-base font-bold text-slate-900">Profil &amp; Kondisi Akademik</h3>
+          <ul class="space-y-2.5 text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+            <li><strong>Satuan Pendidikan:</strong> SMAN 2 Bandung (Terakreditasi A, Jl. Cihampelas No. 173, Coblong, Kota Bandung).</li>
+            <li><strong>Kurikulum &amp; Visi:</strong> Menerapkan <strong>Kurikulum Merdeka</strong> dengan visi mewujudkan sekolah unggul, religius, inovatif, berwawasan global, dan berdaya saing internasional.</li>
+            <li><strong>Guru Narasumber:</strong> <strong>Yulia Ulfah, S.Ag</strong> (Guru PAI).</li>
+            <li><strong>Kelas &amp; Alokasi Waktu:</strong> <strong>Kelas 10 (Kelas X-C)</strong> dengan alokasi <strong>2 JP</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200/70 space-y-3">
+          <h3 class="text-base font-bold text-slate-900">Kondisi Sarana &amp; Pembelajaran</h3>
+          <ul class="space-y-2.5 text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+            <li><strong>Proyektor Kelas:</strong> Tersedia di tiap kelas, namun sebagian terkendala saat disambungkan.</li>
+            <li><strong>Media &amp; Penugasan Sebelumnya:</strong> Media ajar dominan masih berupa PowerPoint biasa, dengan penugasan umumnya tulis tangan atau <em>mind mapping</em> manual.</li>
+            <li><strong>Kebutuhan Evaluasi:</strong> Diperlukan evaluasi digital yang interaktif, berbasis web ringan tanpa instalasi tambahan, serta mampu meminimalkan kecurangan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-sm font-semibold">
+        <a href="#profil" class="text-slate-500 hover:text-slate-800">← Profil Pembuat</a>
+        <a href="#analyze" class="text-emerald-700 hover:text-emerald-800">Tahap 1: Analysis →</a>
+      </div>
+    </section>
+
+    <!-- TAHAP 01: ANALYSIS -->
+    <section id="analyze" class="section-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="inline-block px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Implementasi ADDIE — Tahap 01</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Analysis (Analisis Kebutuhan &amp; Kondisi Kelas)</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Analisis profil SMAN 2 Bandung, karakteristik siswa Generasi Z, dan kondisi kelas hasil wawancara bersama <strong>Ibu Yulia Ulfah, S.Ag</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <h3 class="font-bold text-slate-900 text-base">1. Profil Sekolah</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            SMAN 2 Bandung (terakreditasi A, Jl. Cihampelas No. 173, Coblong, Kota Bandung) menerapkan Kurikulum Merdeka dengan visi mewujudkan sekolah unggul, religius, inovatif, berwawasan global, dan berdaya saing internasional.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <h3 class="font-bold text-slate-900 text-base">2. Karakteristik &amp; Kebutuhan Siswa</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Siswa Generasi Z akrab dengan gawai, membutuhkan visualisasi konsep (sanad, matan, rawi, pembagian kuantitas/kualitas hadis, ijtihad), serta memerlukan media web ringan tanpa instalasi tambahan agar belajar menarik dan mudah dipahami.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <h3 class="font-bold text-slate-900 text-base">3. Kondisi Kelas (Wawancara Guru PAI)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Proyektor tersedia di tiap kelas namun sebagian terkendala saat disambungkan. Media ajar dominan masih berupa PowerPoint biasa, penugasan umumnya tulis tangan atau <em>mind mapping</em> manual, dan dibutuhkan evaluasi digital yang dapat meminimalkan kecurangan.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-sm font-semibold">
+        <a href="#lokasi" class="text-slate-500 hover:text-slate-800">← Lokasi Implementasi</a>
+        <a href="#design" class="text-emerald-700 hover:text-emerald-800">Tahap 2: Design →</a>
+      </div>
+    </section>
+
+    <!-- TAHAP 02: DESIGN -->
+    <section id="design" class="section-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="inline-block px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Implementasi ADDIE — Tahap 02</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Design (Perancangan Media &amp; Materi)</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Rancangan struktur navigasi Wayground, peta 6 modul materi &ldquo;Sumber-Sumber Hukum Islam&rdquo;, dan instrumen evaluasi HOTS.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <h3 class="font-bold text-slate-900 text-base">Struktur Navigasi Wayground</h3>
+          <ol class="text-sm text-slate-600 list-decimal pl-5 space-y-1.5 leading-relaxed">
+            <li>Halaman Gabung (Kode/Tautan)</li>
+            <li>Slide Materi Interaktif (<em>Lesson</em>)</li>
+            <li>Kuis Evaluasi</li>
+            <li>Laporan Nilai (<em>Reports</em>)</li>
+          </ol>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <h3 class="font-bold text-slate-900 text-base">Peta Materi (6 Modul Terstruktur)</h3>
+          <ol class="text-sm text-slate-600 list-decimal pl-5 space-y-1.5 leading-relaxed">
+            <li>Hadis sebagai Sumber Hukum (Kedudukan &amp; Dalil)</li>
+            <li>Pengertian &amp; Unsur Hadis (Sanad, Matan, Rawi)</li>
+            <li>Macam-macam Hadis (Qauliyah, Fi&rsquo;liyah, Taqiriyah)</li>
+            <li>Fungsi Hadis terhadap Al-Qur&rsquo;an (Bayan at-Taqrir, Tafsir, Tasyir&rsquo;)</li>
+            <li>Pembagian Hadis (Kuantitas &amp; Kualitas Hadis)</li>
+            <li>Ijtihad (Ijma&rsquo;, Qiyas, dan Unsurnya)</li>
+          </ol>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <h3 class="font-bold text-slate-900 text-base">Instrumen Evaluasi</h3>
+          <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1.5 leading-relaxed">
+            <li><strong>20 soal pilihan ganda</strong> berbasis HOTS.</li>
+            <li>Fitur <strong>pengacakan soal &amp; jawaban</strong>, serta <strong>pembahasan otomatis</strong>.</li>
+            <li><strong>Standar KKM: 75</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-sm font-semibold">
+        <a href="#analyze" class="text-slate-500 hover:text-slate-800">← Tahap 1: Analysis</a>
+        <a href="#development" class="text-emerald-700 hover:text-emerald-800">Tahap 3: Development →</a>
+      </div>
+    </section>
+
+    <!-- TAHAP 03: DEVELOPMENT -->
+    <section id="development" class="section-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Implementasi ADDIE — Tahap 03</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Development (Pengembangan &amp; Validasi)</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Spesifikasi pengembangan media interaktif serta hasil validasi dari guru PAI dan siswa kelas X.
+          </p>
+        </div>
+        <a href="https://wordwall.net/id/resource/124631341?wwmethod=link&wwref=74x9ixufzhjw4foo49zc" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl addie-badge text-white text-xs sm:text-sm font-semibold shadow-sm hover:opacity-95 transition shrink-0">
+          Buka Media Ajar (Wordwall) ↗
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <h3 class="font-bold text-slate-900 text-base">Spesifikasi Pengembangan</h3>
+          <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1.5 leading-relaxed">
+            <li>Penyusunan slide materi visual interaktif pada 6 topik utama.</li>
+            <li>Kuis otomatis dengan umpan balik langsung.</li>
+            <li>Rekap nilai otomatis di platform Wayground.</li>
+          </ul>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <h3 class="font-bold text-slate-900 text-base">Hasil Validasi Guru (Ibu Yulia Ulfa)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Media dinilai sudah bagus, mudah diakses, isinya lengkap, siswa antusias, dan nilai siswa tinggi.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <h3 class="font-bold text-slate-900 text-base">Hasil Validasi Siswa (Kelas X)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Belajar terasa lebih mudah dan menyenangkan lewat Wayground, serta kuisnya interaktif dan langsung menampilkan hasil sehingga menambah semangat belajar.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-sm font-semibold">
+        <a href="#design" class="text-slate-500 hover:text-slate-800">← Tahap 2: Design</a>
+        <a href="#implementation" class="text-emerald-700 hover:text-emerald-800">Tahap 4: Implementation →</a>
+      </div>
+    </section>
+
+    <!-- TAHAP 04: IMPLEMENTATION -->
+    <section id="implementation" class="section-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="inline-block px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Implementasi ADDIE — Tahap 04</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Implementation (Pelaksanaan di Kelas)</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Alur pelaksanaan pembelajaran di <strong>Kelas X-C</strong> serta penanganan kendala teknis login dan jaringan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <h3 class="font-bold text-slate-900 text-base">Alur Pelaksanaan di Kelas (Kelas X-C)</h3>
+          <ol class="text-sm text-slate-700 list-decimal pl-5 space-y-2 leading-relaxed">
+            <li><strong>Penyampaian:</strong> Sosialisasi tautan dan kode akses sesi Wayground melalui proyektor kelas.</li>
+            <li><strong>Eksplorasi &amp; Diskusi:</strong> Eksplorasi mandiri dan diskusi kelompok pada 6 modul materi via gawai siswa.</li>
+            <li><strong>Kuis Serentak:</strong> Pengerjaan 20 soal evaluasi secara serentak di kelas X-C.</li>
+          </ol>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <h3 class="font-bold text-slate-900 text-base">Kendala Teknis &amp; Solusi</h3>
+          <ul class="text-sm text-slate-700 list-disc pl-5 space-y-2.5 leading-relaxed">
+            <li><strong>Login Gmail Berulang / <em>Redirect Loop</em>:</strong> Sebagian siswa gagal masuk lewat akun Gmail dan kembali ke menu awal → diatasi dengan membuka tautan di Chrome/Safari (bukan <em>in-app browser</em> WhatsApp) serta masuk memakai Kode Akses dan input nama manual tanpa login Gmail.</li>
+            <li><strong>Kestabilan Jaringan:</strong> Sinyal kurang mendukung sempat menghambat akses → diatasi dengan <em>tethering hotspot</em> dan pembagian waktu akses secara bertahap.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-sm font-semibold">
+        <a href="#development" class="text-slate-500 hover:text-slate-800">← Tahap 3: Development</a>
+        <a href="#evaluation" class="text-emerald-700 hover:text-emerald-800">Tahap 5: Evaluation →</a>
+      </div>
+    </section>
+
+    <!-- TAHAP 05: EVALUATION -->
+    <section id="evaluation" class="section-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="inline-block px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Implementasi ADDIE — Tahap 05</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Evaluation (Evaluasi Formatif &amp; Sumatif)</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Capaian partisipasi dan nilai evaluasi, analisis butir soal, serta rencana tindak lanjut pembelajaran.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+          <h3 class="font-bold text-emerald-950 text-base">Partisipasi &amp; Capaian Nilai</h3>
+          <ul class="text-sm text-emerald-950/90 list-disc pl-5 space-y-1.5 leading-relaxed">
+            <li><strong>Partisipan aktif:</strong> 36 dari 42 log masuk (7 entri kosong/duplikat dikeluarkan; uji coba pada 35 siswa).</li>
+            <li><strong>Rata-rata nilai kelas:</strong> 69,14 (tertinggi 100, median 70, akurasi Wayground 65%).</li>
+            <li><strong>Ketuntasan KKM (75):</strong> 45,7% tuntas (16 siswa) dan 54,3% belum tuntas (19 siswa).</li>
+          </ul>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <h3 class="font-bold text-slate-900 text-base">Sorotan Butir Soal &amp; Temuan</h3>
+          <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1.5 leading-relaxed">
+            <li><strong>Tertinggi:</strong> Ijtihad (84%) dan Masyhur-Aziz (81%).</li>
+            <li><strong>Perlu Penguatan:</strong> Hadis &amp; Sunnah, Sanad, Al-Far&rsquo;u (49%).</li>
+            <li><strong>Kendala Waktu/Koneksi:</strong> Beberapa butir soal <em>unattempted</em> (belum sempat terjawab), termasuk pada 4 siswa bernilai 70.</li>
+          </ul>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <h3 class="font-bold text-slate-900 text-base">Rencana Tindak Lanjut</h3>
+          <ol class="text-sm text-slate-600 list-decimal pl-5 space-y-1.5 leading-relaxed">
+            <li>Pendalaman &amp; remedial terarah pada materi akurasi terendah (49%): unsur Sanad, perbedaan Hadis-Sunnah, dan rukun Qiyas (Al-Far&rsquo;u).</li>
+            <li>Penyesuaian durasi pengerjaan per soal dan pembagian koneksi <em>hotspot</em> agar seluruh 20 soal dapat dituntaskan.</li>
+            <li>Integrasi aktivitas kolaboratif (<em>blended</em>) dengan diskusi analisis dalil berkelompok.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-sm font-semibold">
+        <a href="#implementation" class="text-slate-500 hover:text-slate-800">← Tahap 4: Implementation</a>
+        <a href="#video" class="text-emerald-700 hover:text-emerald-800">Lanjut ke Video Implementasi →</a>
+      </div>
+    </section>
+
+    <!-- VIDEO IMPLEMENTASI -->
+    <section id="video" class="section-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-600">Dokumentasi Audio-Visual</p>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Video Recap Implementasi Media Pembelajaran PAI</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Rekaman recap kegiatan implementasi media pembelajaran di SMAN 2 Bandung.
+          </p>
+        </div>
+        <a href="https://youtube.com/shorts/WjIK7rNtu7c?si=KM20hh_Lx7tWuWQM" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-semibold hover:bg-red-700 transition shrink-0">
+          Buka di YouTube ↗
+        </a>
+      </div>
+
+      <div class="max-w-sm mx-auto rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-black aspect-[9/16]">
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube.com/embed/WjIK7rNtu7c"
+          title="Video Recap Implementasi Media Pembelajaran PAI - SMAN 2 Bandung"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-sm font-semibold">
+        <a href="#evaluation" class="text-slate-500 hover:text-slate-800">← Tahap 5: Evaluation</a>
+        <a href="#dokumentasi" class="text-emerald-700 hover:text-emerald-800">Lanjut ke Dokumentasi →</a>
+      </div>
+    </section>
+
+    <!-- DOKUMENTASI LAPANGAN (4 DOKUMENTASI) -->
+    <section id="dokumentasi" class="section-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-600">Arsip Visual Kegiatan</p>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Dokumentasi Lapangan</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Rangkaian dokumentasi kegiatan observasi, wawancara bersama Ibu Yulia Ulfah, S.Ag, dan pelaksanaan pembelajaran di Kelas X-C SMAN 2 Bandung. Klik pada foto untuk memperbesar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <button onclick="openLightbox('DOK01.jpg.jpeg', 'Dokumentasi 01 — Kegiatan di SMAN 2 Bandung')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-emerald-400 transition">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="DOK01.jpg.jpeg" alt="Dokumentasi 01" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-3.5">
+            <p class="text-xs font-bold text-emerald-700">Dokumentasi 01</p>
+            <p class="text-xs text-slate-500 mt-0.5">Pelaksanaan kegiatan di SMAN 2 Bandung</p>
+          </div>
+        </button>
+
+        <button onclick="openLightbox('DOK02.jpg.jpeg', 'Dokumentasi 02 — Kegiatan di SMAN 2 Bandung')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-emerald-400 transition">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="DOK02.jpg.jpeg" alt="Dokumentasi 02" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-3.5">
+            <p class="text-xs font-bold text-emerald-700">Dokumentasi 02</p>
+            <p class="text-xs text-slate-500 mt-0.5">Pelaksanaan kegiatan di SMAN 2 Bandung</p>
+          </div>
+        </button>
+
+        <button onclick="openLightbox('DOK03.jpg.jpeg', 'Dokumentasi 03 — Kegiatan di SMAN 2 Bandung')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-emerald-400 transition">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="DOK03.jpg.jpeg" alt="Dokumentasi 03" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-3.5">
+            <p class="text-xs font-bold text-emerald-700">Dokumentasi 03</p>
+            <p class="text-xs text-slate-500 mt-0.5">Pelaksanaan kegiatan di SMAN 2 Bandung</p>
+          </div>
+        </button>
+
+        <button onclick="openLightbox('DOK04.jpg.jpeg', 'Dokumentasi 04 — Kegiatan di SMAN 2 Bandung')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-emerald-400 transition">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="DOK04.jpg.jpeg" alt="Dokumentasi 04" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-3.5">
+            <p class="text-xs font-bold text-emerald-700">Dokumentasi 04</p>
+            <p class="text-xs text-slate-500 mt-0.5">Pelaksanaan kegiatan di SMAN 2 Bandung</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-sm font-semibold">
+        <a href="#video" class="text-slate-500 hover:text-slate-800">← Video Implementasi</a>
+        <a href="#lampiran" class="text-emerald-700 hover:text-emerald-800">Lanjut ke Lampiran →</a>
+      </div>
+    </section>
+
+    <!-- LAMPIRAN -->
+    <section id="lampiran" class="section-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-600">Berkas Pendukung &amp; Media Ajar</p>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Lampiran Wawancara &amp; Tautan Media</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Akses langsung ke folder hasil wawancara di Google Drive serta tautan media pembelajaran yang digunakan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-slate-50 to-emerald-50/60 border border-slate-200 flex flex-col justify-between gap-4">
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">Google Drive</span>
+            <h3 class="text-base font-bold text-slate-900">Folder Hasil Wawancara</h3>
+            <p class="text-xs text-slate-600">
+              Narasumber: Yulia Ulfah, S.Ag (Guru PAI SMAN 2 Bandung)
+            </p>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1v8_5ScY0-DU3fh_0rFBJ5V2KzSLYM18G?usp=drive_link" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl addie-badge text-white text-xs sm:text-sm font-semibold shadow-sm hover:opacity-95 transition">
+            Buka Folder Google Drive ↗
+          </a>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-slate-50 to-teal-50/60 border border-slate-200 flex flex-col justify-between gap-4">
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800 text-xs font-bold">Media Pembelajaran</span>
+            <h3 class="text-base font-bold text-slate-900">Tautan Media Ajar (Wordwall)</h3>
+            <p class="text-xs text-slate-600">
+              Akses langsung media pembelajaran interaktif terkait materi
+            </p>
+          </div>
+          <a href="https://wordwall.net/id/resource/124631341?wwmethod=link&wwref=74x9ixufzhjw4foo49zc" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm hover:bg-slate-800 transition">
+            Buka Media Ajar ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-sm font-semibold">
+        <a href="#dokumentasi" class="text-slate-500 hover:text-slate-800">← Dokumentasi</a>
+        <a href="#dashboard" class="text-emerald-700 hover:text-emerald-800">Kembali ke Dashboard ↑</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 bg-white mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center space-y-1">
+      <p class="text-sm font-bold text-slate-900">
+        Fani Siti Nuraisi Jamil (2408690) — Kelas 5A
+      </p>
+      <p class="text-xs text-slate-500">
+        Program Studi Ilmu Pendidikan Agama Islam — Universitas Pendidikan Indonesia
+      </p>
+      <p class="text-xs text-slate-400">
+        Laporan Pengembangan &amp; Implementasi Media Pembelajaran Model ADDIE • SMAN 2 Bandung
+      </p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-slate-900 transition" aria-label="Tutup">
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="Pratinjau Dokumentasi" class="w-full max-h-[78vh] object-contain bg-slate-900" />
+      <div class="p-4 bg-white">
+        <p id="lightboxCaption" class="text-sm font-semibold text-slate-800"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Lightbox Functions
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
